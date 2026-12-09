@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="A searchable study guide with flashcards and practice questions.">
+<title>Study guide</title>
+<link rel="stylesheet" href="./styles.css">
+<script src="./content.js" defer></script>
+<script src="./app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to study guide</a>
+<header class="bar"><div class="wrap bar-inner">
+<a class="brand" href="#main" id="brand">Study guide</a>
+<label class="theme">Theme <select id="theme"><option value="auto">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+</div></header>
+<main id="main" class="wrap">
+<section class="intro" id="intro" aria-labelledby="title" hidden>
+<p class="kicker" id="unit">Review</p><h1 id="title">Study guide</h1>
+<p class="summary" id="summary"></p>
+</section>
+<noscript><p>Turn on JavaScript to load the study cards and quiz.</p></noscript>
+<p id="loading" role="status">Loading the guide…</p>
+<div id="guide" hidden>
+<nav class="study-nav" aria-label="Study controls">
+<div class="modes" role="group" aria-label="Study modes">
+<button type="button" data-mode="glossary" aria-pressed="true">Glossary</button>
+<button type="button" data-mode="cards" aria-pressed="false">Flashcards</button>
+<button type="button" data-mode="quiz" aria-pressed="false">Quiz</button>
+</div>
+<div class="filters">
+<label for="topic">Jump to topic</label><select id="topic"></select>
+</div>
+</nav>
+<section id="glossary" aria-labelledby="glossary-title">
+<div class="section-top"><h2 id="glossary-title">Key terms</h2><label for="search">Find a term<input type="search" id="search" placeholder="Try “reinforcement”"></label></div>
+<p id="matches" class="subtle" role="status"></p><div id="terms"></div>
+</section>
+<section id="cards" hidden aria-labelledby="cards-title">
+<h2 id="cards-title">Flashcards</h2>
+<label class="check-control"><input type="checkbox" id="hide-known">Hide cards I know</label>
+<div class="panel" id="card-body"></div>
+</section>
+<section id="quiz" hidden aria-labelledby="quiz-title">
+<h2 id="quiz-title">Practice quiz</h2>
+<label for="quiz-kind">Question type</label>
+<select id="quiz-kind"><option value="mixed">Mixed</option><option value="scenario">Scenarios</option><option value="vocab">Vocabulary</option><option value="missed">Missed questions</option></select>
+<div class="panel" id="quiz-body"></div>
+</section>
+<section class="progress" aria-labelledby="progress-title">
+<h2 id="progress-title">Your progress</h2>
+<p id="stats" role="status"></p><p id="storage-note" class="subtle"></p>
+<details><summary>Reset progress</summary><p>This clears scores, missed questions and flashcard progress for this guide on this browser.</p><button id="reset" type="button">Clear my progress</button></details>
+</section>
+</div>
+<section id="print-guide" aria-label="Printable glossary"></section>
+</main>
+<footer class="wrap" id="footer" hidden><p id="footer-text"></p></footer>
+</body></html>
